@@ -1,0 +1,37 @@
+name: Audit
+
+# Every formula change: brew audit + style, then real install and `brew test` on Apple Silicon.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: macos-latest  # arm64; formula is arm64 only
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Local tap name: never the published astro-weights/tap, so the run tests this checkout.
+      - name: Tap this checkout
+        run: |
+          brew tap aw-ci/tap "$GITHUB_WORKSPACE"
+          brew trust aw-ci/tap 2>/dev/null || true  # newer Homebrew refuses untrusted taps
+      - run: brew audit --strict --online aw-ci/tap/gravity
+      - run: brew style aw-ci/tap
+      - run: brew install aw-ci/tap/gravity
+      - run: brew test aw-ci/tap/gravity
