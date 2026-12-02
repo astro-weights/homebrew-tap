@@ -33,5 +33,7 @@ jobs:
           brew trust aw-ci/tap 2>/dev/null || true  # newer Homebrew refuses untrusted taps
       - run: brew audit --strict --online aw-ci/tap/gravity
       - run: brew style aw-ci/tap
+      # llama.cpp first: gravity must install beside it (no shared bin names).
+      - run: brew install llama.cpp
       - run: brew install aw-ci/tap/gravity
       - run: brew test aw-ci/tap/gravity
