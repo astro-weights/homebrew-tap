@@ -8,10 +8,10 @@ Homebrew formulae for [astro-weights](https://github.com/astro-weights) projects
 
 ```bash
 brew install astro-weights/tap/gravity
-gravity-server --version
+gravity --version
 ```
 
-It installs `gravity-server`, `gravity-cli` and `llama-gravity-repack`. These are gravity's `llama-server`, `llama-cli` and `llama-gravity-repack` under new names, so gravity installs beside Homebrew's `llama.cpp`, which keeps `llama-server` and `llama-cli`. Up to 0.1.3 the formula installed the `llama-*` names and conflicted with `llama.cpp`.
+It puts one command on your PATH, `gravity` (`gravity serve`, `gravity cli`, `gravity repack`). The real binaries (`llama-server`, `llama-cli`, `llama-gravity-repack`) sit in the formula's `libexec`, off PATH, so gravity installs beside Homebrew's `llama.cpp`. Up to 0.1.3 the formula put `llama-server` and `llama-cli` on PATH and conflicted with `llama.cpp`.
 
 To check the download against the release's build provenance:
 
