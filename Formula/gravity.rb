@@ -1,9 +1,9 @@
 class Gravity < Formula
   desc "LLM inference server with hash-pinned LoRA adapters and an eval mode"
   homepage "https://github.com/astro-weights/gravity"
-  url "https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.5/gravity-0.1.5-macos-arm64.tar.gz"
-  version "0.1.5"
-  sha256 "b38ff0a954c93b80f726ee7f3490eb65afe1465a1967cb6002fe077dec05eca5"
+  url "https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.6/gravity-0.1.6-macos-arm64.tar.gz"
+  version "0.1.6"
+  sha256 "c3a7037476fc2907a0befc60d129a42ea743125f586ba600fee7dafc2509aff0"
   license "MIT"
 
   depends_on arch: :arm64
